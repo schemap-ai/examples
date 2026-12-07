@@ -2,12 +2,12 @@
 
 # schemap examples
 
-24 example maps made with [schemap](https://schemap.marlonmartin.com), the interactive maps of any system that your coding agent writes.
+27 example maps made with [schemap](https://schemap.marlonmartin.com), the interactive maps of any system that your coding agent writes.
 
 ## Contents
 
 - [How the examples are laid out](#how-the-examples-are-laid-out)
-- [Architecture](#architecture) (10)
+- [Architecture](#architecture) (13)
 - [Sequence](#sequence) (4)
 - [Workflow](#workflow) (3)
 - [Lifecycle](#lifecycle) (3)
@@ -35,6 +35,8 @@ schemap deliver architecture/shop-api/map.json --embed none --trace architecture
 | map | what it shows | files |
 | --- | --- | --- |
 | [**Assistant platform**](architecture/ai-platform/) | A RAG agent with tools, guardrails and evals | [`map.json`](architecture/ai-platform/map.json) · [`map.html`](architecture/ai-platform/map.html) · [`map.svg`](architecture/ai-platform/map.svg) |
+| [**Realtime chat**](architecture/chat-realtime/) | Messages over a WebSocket, presence over server-sent events, both linked to one AsyncAPI spec | [`map.json`](architecture/chat-realtime/map.json) · [`map.html`](architecture/chat-realtime/map.html) · [`map.svg`](architecture/chat-realtime/map.svg) · [`chat.asyncapi.yaml`](architecture/chat-realtime/chat.asyncapi.yaml) |
+| [**Report exports**](architecture/exports/) | The dashboard starts an export, polls it until it is ready, then downloads the file | [`map.json`](architecture/exports/map.json) · [`map.html`](architecture/exports/map.html) · [`map.svg`](architecture/exports/map.svg) · [`exports.openapi.yaml`](architecture/exports/exports.openapi.yaml) |
 | [**Kubernetes cluster**](architecture/k8s/) | Ingress to pods, with managed data outside | [`map.json`](architecture/k8s/map.json) · [`map.html`](architecture/k8s/map.html) · [`map.svg`](architecture/k8s/map.svg) |
 | [**Marketplace**](architecture/marketplace/) | Three services, three specs: OpenAPI 3.1 split over files, Swagger 2.0, and one without operationIds | [`map.json`](architecture/marketplace/map.json) · [`map.html`](architecture/marketplace/map.html) · [`map.svg`](architecture/marketplace/map.svg) · [`marketplace`](architecture/marketplace/marketplace) |
 | [**Orders over gRPC**](architecture/orders-grpc/) | Checkout places an order; the orders service calls inventory and payments, each with its own .proto | [`map.json`](architecture/orders-grpc/map.json) · [`map.html`](architecture/orders-grpc/map.html) · [`map.svg`](architecture/orders-grpc/map.svg) · [`grpc`](architecture/orders-grpc/grpc) |
@@ -42,6 +44,7 @@ schemap deliver architecture/shop-api/map.json --embed none --trace architecture
 | [**Shop database**](architecture/shop/) | PostgreSQL tables and foreign keys | [`map.json`](architecture/shop/map.json) · [`map.html`](architecture/shop/map.html) · [`map.svg`](architecture/shop/map.svg) |
 | [**Shop API**](architecture/shop-api/) | Production checkout, linked to its OpenAPI operations | [`map.json`](architecture/shop-api/map.json) · [`map.html`](architecture/shop-api/map.html) · [`map.svg`](architecture/shop-api/map.svg) · [`shop-api.openapi.yaml`](architecture/shop-api/shop-api.openapi.yaml) · [`trace.json`](architecture/shop-api/trace.json) |
 | [**Storefront graph**](architecture/storefront-graphql/) | A GraphQL gateway in front of the catalog, cart and orders services | [`map.json`](architecture/storefront-graphql/map.json) · [`map.html`](architecture/storefront-graphql/map.html) · [`map.svg`](architecture/storefront-graphql/map.svg) · [`storefront.graphql`](architecture/storefront-graphql/storefront.graphql) |
+| [**Trip agents**](architecture/trip-agents/) | A concierge agent hands planning to another agent over A2A; the planner calls travel tools over MCP | [`map.json`](architecture/trip-agents/map.json) · [`map.html`](architecture/trip-agents/map.html) · [`map.svg`](architecture/trip-agents/map.svg) · [`agents`](architecture/trip-agents/agents) |
 | [**Users API**](architecture/users-api/) | One trigger per operation: create, get, update and delete a user | [`map.json`](architecture/users-api/map.json) · [`map.html`](architecture/users-api/map.html) · [`map.svg`](architecture/users-api/map.svg) · [`users-api.openapi.yaml`](architecture/users-api/users-api.openapi.yaml) |
 | [**Bookshop**](architecture/web-app/) | Storefront, API and data tier | [`map.json`](architecture/web-app/map.json) · [`map.html`](architecture/web-app/map.html) · [`map.svg`](architecture/web-app/map.svg) |
 
