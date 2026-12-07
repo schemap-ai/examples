@@ -1,69 +1,75 @@
 # schemap examples
 
-Example maps made with [schemap](https://schemap.marlonmartin.com): interactive maps of any system, written by your coding agent. Each one is a `map.json` with the two files made from it: an offline interactive `.html` and a static `.svg`.
+24 example maps made with [schemap](https://schemap.marlonmartin.com), the interactive maps of any system that your coding agent writes.
 
-- Open a `.html` file in a browser to explore the map: select cards, trace paths, play the flow.
-- Every `.json` validates against [`schemap.schema.json`](schemap.schema.json).
-- API-linked maps read their specs from the folders beside them: `marketplace/` (OpenAPI 3, Swagger 2), `grpc/` (`.proto`), `shop-api.openapi.yaml`, `users-api.openapi.yaml` and `storefront.graphql`.
-- `traces/shop-api.architecture.json` is a recorded OpenTelemetry request to replay on the shop API map: `schemap deliver shop-api.architecture.json --trace traces/shop-api.architecture.json`.
+Each example has its own folder, `<kind>/<name>/`, with three files.
 
-Rebuild any of them with the schemap CLI: `schemap deliver <map.json> --embed none`.
+- `map.json` is the map. It validates against [`schemap.schema.json`](schemap.schema.json).
+- `map.html` is the offline interactive map. Download it and open it in a browser to select cards, trace paths and play the flow.
+- `map.svg` is the static image for markdown.
+
+Maps linked to APIs keep their specs in the same folder (OpenAPI 3, Swagger 2, GraphQL and `.proto`). `architecture/shop-api/trace.json` is a recorded OpenTelemetry request to replay on that map.
+
+```bash
+schemap deliver architecture/shop-api/map.json --embed none                                     # rebuild map.html and map.svg
+schemap deliver architecture/shop-api/map.json --embed none --trace architecture/shop-api/trace.json  # replay the trace
+```
 
 ## Architecture
 
 | map | files |
 | --- | --- |
-| [<img src="ai-platform.architecture.svg" width="360" alt="Assistant platform">](ai-platform.architecture.html)<br>**Assistant platform** | [`ai-platform.architecture.json`](ai-platform.architecture.json) · [`.html`](ai-platform.architecture.html) · [`.svg`](ai-platform.architecture.svg) |
-| [<img src="k8s.architecture.svg" width="360" alt="Kubernetes cluster">](k8s.architecture.html)<br>**Kubernetes cluster** | [`k8s.architecture.json`](k8s.architecture.json) · [`.html`](k8s.architecture.html) · [`.svg`](k8s.architecture.svg) |
-| [<img src="marketplace.architecture.svg" width="360" alt="Marketplace">](marketplace.architecture.html)<br>**Marketplace** | [`marketplace.architecture.json`](marketplace.architecture.json) · [`.html`](marketplace.architecture.html) · [`.svg`](marketplace.architecture.svg) |
-| [<img src="orders-grpc.architecture.svg" width="360" alt="Orders over gRPC">](orders-grpc.architecture.html)<br>**Orders over gRPC** | [`orders-grpc.architecture.json`](orders-grpc.architecture.json) · [`.html`](orders-grpc.architecture.html) · [`.svg`](orders-grpc.architecture.svg) |
-| [<img src="schemap.monorepo.svg" width="360" alt="schemap monorepo">](schemap.monorepo.html)<br>**schemap monorepo** | [`schemap.monorepo.json`](schemap.monorepo.json) · [`.html`](schemap.monorepo.html) · [`.svg`](schemap.monorepo.svg) |
-| [<img src="shop-api.architecture.svg" width="360" alt="Shop API">](shop-api.architecture.html)<br>**Shop API** | [`shop-api.architecture.json`](shop-api.architecture.json) · [`.html`](shop-api.architecture.html) · [`.svg`](shop-api.architecture.svg) |
-| [<img src="shop.database.svg" width="360" alt="Shop database">](shop.database.html)<br>**Shop database** | [`shop.database.json`](shop.database.json) · [`.html`](shop.database.html) · [`.svg`](shop.database.svg) |
-| [<img src="storefront-graphql.architecture.svg" width="360" alt="Storefront graph">](storefront-graphql.architecture.html)<br>**Storefront graph** | [`storefront-graphql.architecture.json`](storefront-graphql.architecture.json) · [`.html`](storefront-graphql.architecture.html) · [`.svg`](storefront-graphql.architecture.svg) |
-| [<img src="users-api.architecture.svg" width="360" alt="Users API">](users-api.architecture.html)<br>**Users API** | [`users-api.architecture.json`](users-api.architecture.json) · [`.html`](users-api.architecture.html) · [`.svg`](users-api.architecture.svg) |
-| [<img src="web-app.architecture.svg" width="360" alt="Bookshop">](web-app.architecture.html)<br>**Bookshop** | [`web-app.architecture.json`](web-app.architecture.json) · [`.html`](web-app.architecture.html) · [`.svg`](web-app.architecture.svg) |
+| [<img src="architecture/ai-platform/map.svg" width="360" alt="Assistant platform">](architecture/ai-platform/map.html)<br>**Assistant platform** | [`map.json`](architecture/ai-platform/map.json) · [`map.html`](architecture/ai-platform/map.html) · [`map.svg`](architecture/ai-platform/map.svg) |
+| [<img src="architecture/k8s/map.svg" width="360" alt="Kubernetes cluster">](architecture/k8s/map.html)<br>**Kubernetes cluster** | [`map.json`](architecture/k8s/map.json) · [`map.html`](architecture/k8s/map.html) · [`map.svg`](architecture/k8s/map.svg) |
+| [<img src="architecture/marketplace/map.svg" width="360" alt="Marketplace">](architecture/marketplace/map.html)<br>**Marketplace** | [`map.json`](architecture/marketplace/map.json) · [`map.html`](architecture/marketplace/map.html) · [`map.svg`](architecture/marketplace/map.svg)<br>also [`marketplace`](architecture/marketplace/marketplace) |
+| [<img src="architecture/orders-grpc/map.svg" width="360" alt="Orders over gRPC">](architecture/orders-grpc/map.html)<br>**Orders over gRPC** | [`map.json`](architecture/orders-grpc/map.json) · [`map.html`](architecture/orders-grpc/map.html) · [`map.svg`](architecture/orders-grpc/map.svg)<br>also [`grpc`](architecture/orders-grpc/grpc) |
+| [<img src="architecture/schemap/map.svg" width="360" alt="schemap monorepo">](architecture/schemap/map.html)<br>**schemap monorepo** | [`map.json`](architecture/schemap/map.json) · [`map.html`](architecture/schemap/map.html) · [`map.svg`](architecture/schemap/map.svg) |
+| [<img src="architecture/shop/map.svg" width="360" alt="Shop database">](architecture/shop/map.html)<br>**Shop database** | [`map.json`](architecture/shop/map.json) · [`map.html`](architecture/shop/map.html) · [`map.svg`](architecture/shop/map.svg) |
+| [<img src="architecture/shop-api/map.svg" width="360" alt="Shop API">](architecture/shop-api/map.html)<br>**Shop API** | [`map.json`](architecture/shop-api/map.json) · [`map.html`](architecture/shop-api/map.html) · [`map.svg`](architecture/shop-api/map.svg)<br>also [`shop-api.openapi.yaml`](architecture/shop-api/shop-api.openapi.yaml), [`trace.json`](architecture/shop-api/trace.json) |
+| [<img src="architecture/storefront-graphql/map.svg" width="360" alt="Storefront graph">](architecture/storefront-graphql/map.html)<br>**Storefront graph** | [`map.json`](architecture/storefront-graphql/map.json) · [`map.html`](architecture/storefront-graphql/map.html) · [`map.svg`](architecture/storefront-graphql/map.svg)<br>also [`storefront.graphql`](architecture/storefront-graphql/storefront.graphql) |
+| [<img src="architecture/users-api/map.svg" width="360" alt="Users API">](architecture/users-api/map.html)<br>**Users API** | [`map.json`](architecture/users-api/map.json) · [`map.html`](architecture/users-api/map.html) · [`map.svg`](architecture/users-api/map.svg)<br>also [`users-api.openapi.yaml`](architecture/users-api/users-api.openapi.yaml) |
+| [<img src="architecture/web-app/map.svg" width="360" alt="Bookshop">](architecture/web-app/map.html)<br>**Bookshop** | [`map.json`](architecture/web-app/map.json) · [`map.html`](architecture/web-app/map.html) · [`map.svg`](architecture/web-app/map.svg) |
 
 ## Sequence
 
 | map | files |
 | --- | --- |
-| [<img src="chat.sequence.svg" width="360" alt="Realtime chat message">](chat.sequence.html)<br>**Realtime chat message** | [`chat.sequence.json`](chat.sequence.json) · [`.html`](chat.sequence.html) · [`.svg`](chat.sequence.svg) |
-| [<img src="checkout.sequence.svg" width="360" alt="Checkout request">](checkout.sequence.html)<br>**Checkout request** | [`checkout.sequence.json`](checkout.sequence.json) · [`.html`](checkout.sequence.html) · [`.svg`](checkout.sequence.svg) |
-| [<img src="oauth.sequence.svg" width="360" alt="Sign in with OAuth">](oauth.sequence.html)<br>**Sign in with OAuth** | [`oauth.sequence.json`](oauth.sequence.json) · [`.html`](oauth.sequence.html) · [`.svg`](oauth.sequence.svg) |
-| [<img src="payment-retry.sequence.svg" width="360" alt="Payment with retries">](payment-retry.sequence.html)<br>**Payment with retries** | [`payment-retry.sequence.json`](payment-retry.sequence.json) · [`.html`](payment-retry.sequence.html) · [`.svg`](payment-retry.sequence.svg) |
+| [<img src="sequence/chat/map.svg" width="360" alt="Realtime chat message">](sequence/chat/map.html)<br>**Realtime chat message** | [`map.json`](sequence/chat/map.json) · [`map.html`](sequence/chat/map.html) · [`map.svg`](sequence/chat/map.svg) |
+| [<img src="sequence/checkout/map.svg" width="360" alt="Checkout request">](sequence/checkout/map.html)<br>**Checkout request** | [`map.json`](sequence/checkout/map.json) · [`map.html`](sequence/checkout/map.html) · [`map.svg`](sequence/checkout/map.svg) |
+| [<img src="sequence/oauth/map.svg" width="360" alt="Sign in with OAuth">](sequence/oauth/map.html)<br>**Sign in with OAuth** | [`map.json`](sequence/oauth/map.json) · [`map.html`](sequence/oauth/map.html) · [`map.svg`](sequence/oauth/map.svg) |
+| [<img src="sequence/payment-retry/map.svg" width="360" alt="Payment with retries">](sequence/payment-retry/map.html)<br>**Payment with retries** | [`map.json`](sequence/payment-retry/map.json) · [`map.html`](sequence/payment-retry/map.html) · [`map.svg`](sequence/payment-retry/map.svg) |
 
 ## Workflow
 
 | map | files |
 | --- | --- |
-| [<img src="ci.workflow.svg" width="360" alt="CI/CD pipeline">](ci.workflow.html)<br>**CI/CD pipeline** | [`ci.workflow.json`](ci.workflow.json) · [`.html`](ci.workflow.html) · [`.svg`](ci.workflow.svg) |
-| [<img src="incident.workflow.svg" width="360" alt="Incident response">](incident.workflow.html)<br>**Incident response** | [`incident.workflow.json`](incident.workflow.json) · [`.html`](incident.workflow.html) · [`.svg`](incident.workflow.svg) |
-| [<img src="release.workflow.svg" width="360" alt="Release process">](release.workflow.html)<br>**Release process** | [`release.workflow.json`](release.workflow.json) · [`.html`](release.workflow.html) · [`.svg`](release.workflow.svg) |
+| [<img src="workflow/ci/map.svg" width="360" alt="CI/CD pipeline">](workflow/ci/map.html)<br>**CI/CD pipeline** | [`map.json`](workflow/ci/map.json) · [`map.html`](workflow/ci/map.html) · [`map.svg`](workflow/ci/map.svg) |
+| [<img src="workflow/incident/map.svg" width="360" alt="Incident response">](workflow/incident/map.html)<br>**Incident response** | [`map.json`](workflow/incident/map.json) · [`map.html`](workflow/incident/map.html) · [`map.svg`](workflow/incident/map.svg) |
+| [<img src="workflow/release/map.svg" width="360" alt="Release process">](workflow/release/map.html)<br>**Release process** | [`map.json`](workflow/release/map.json) · [`map.html`](workflow/release/map.html) · [`map.svg`](workflow/release/map.svg) |
 
 ## Lifecycle
 
 | map | files |
 | --- | --- |
-| [<img src="job.lifecycle.svg" width="360" alt="Background job">](job.lifecycle.html)<br>**Background job** | [`job.lifecycle.json`](job.lifecycle.json) · [`.html`](job.lifecycle.html) · [`.svg`](job.lifecycle.svg) |
-| [<img src="payment.lifecycle.svg" width="360" alt="Payment">](payment.lifecycle.html)<br>**Payment** | [`payment.lifecycle.json`](payment.lifecycle.json) · [`.html`](payment.lifecycle.html) · [`.svg`](payment.lifecycle.svg) |
-| [<img src="pull-request.lifecycle.svg" width="360" alt="Pull request">](pull-request.lifecycle.html)<br>**Pull request** | [`pull-request.lifecycle.json`](pull-request.lifecycle.json) · [`.html`](pull-request.lifecycle.html) · [`.svg`](pull-request.lifecycle.svg) |
+| [<img src="lifecycle/job/map.svg" width="360" alt="Background job">](lifecycle/job/map.html)<br>**Background job** | [`map.json`](lifecycle/job/map.json) · [`map.html`](lifecycle/job/map.html) · [`map.svg`](lifecycle/job/map.svg) |
+| [<img src="lifecycle/payment/map.svg" width="360" alt="Payment">](lifecycle/payment/map.html)<br>**Payment** | [`map.json`](lifecycle/payment/map.json) · [`map.html`](lifecycle/payment/map.html) · [`map.svg`](lifecycle/payment/map.svg) |
+| [<img src="lifecycle/pull-request/map.svg" width="360" alt="Pull request">](lifecycle/pull-request/map.html)<br>**Pull request** | [`map.json`](lifecycle/pull-request/map.json) · [`map.html`](lifecycle/pull-request/map.html) · [`map.svg`](lifecycle/pull-request/map.svg) |
 
 ## Dataflow
 
 | map | files |
 | --- | --- |
-| [<img src="clickstream.dataflow.svg" width="360" alt="Clickstream pipeline">](clickstream.dataflow.html)<br>**Clickstream pipeline** | [`clickstream.dataflow.json`](clickstream.dataflow.json) · [`.html`](clickstream.dataflow.html) · [`.svg`](clickstream.dataflow.svg) |
-| [<img src="rag.dataflow.svg" width="360" alt="RAG pipeline">](rag.dataflow.html)<br>**RAG pipeline** | [`rag.dataflow.json`](rag.dataflow.json) · [`.html`](rag.dataflow.html) · [`.svg`](rag.dataflow.svg) |
+| [<img src="dataflow/clickstream/map.svg" width="360" alt="Clickstream pipeline">](dataflow/clickstream/map.html)<br>**Clickstream pipeline** | [`map.json`](dataflow/clickstream/map.json) · [`map.html`](dataflow/clickstream/map.html) · [`map.svg`](dataflow/clickstream/map.svg) |
+| [<img src="dataflow/rag/map.svg" width="360" alt="RAG pipeline">](dataflow/rag/map.html)<br>**RAG pipeline** | [`map.json`](dataflow/rag/map.json) · [`map.html`](dataflow/rag/map.html) · [`map.svg`](dataflow/rag/map.svg) |
 
 ## Graph
 
 | map | files |
 | --- | --- |
-| [<img src="knowledge-base.graph.svg" width="360" alt="Payments knowledge base">](knowledge-base.graph.html)<br>**Payments knowledge base** | [`knowledge-base.graph.json`](knowledge-base.graph.json) · [`.html`](knowledge-base.graph.html) · [`.svg`](knowledge-base.graph.svg) |
+| [<img src="graph/knowledge-base/map.svg" width="360" alt="Payments knowledge base">](graph/knowledge-base/map.html)<br>**Payments knowledge base** | [`map.json`](graph/knowledge-base/map.json) · [`map.html`](graph/knowledge-base/map.html) · [`map.svg`](graph/knowledge-base/map.svg) |
 
 ## Mindmap
 
 | map | files |
 | --- | --- |
-| [<img src="onboarding.mindmap.svg" width="360" alt="Engineering onboarding">](onboarding.mindmap.html)<br>**Engineering onboarding** | [`onboarding.mindmap.json`](onboarding.mindmap.json) · [`.html`](onboarding.mindmap.html) · [`.svg`](onboarding.mindmap.svg) |
+| [<img src="mindmap/onboarding/map.svg" width="360" alt="Engineering onboarding">](mindmap/onboarding/map.html)<br>**Engineering onboarding** | [`map.json`](mindmap/onboarding/map.json) · [`map.html`](mindmap/onboarding/map.html) · [`map.svg`](mindmap/onboarding/map.svg) |
