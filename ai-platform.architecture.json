@@ -1,0 +1,318 @@
+{
+  "kind": "architecture",
+  "title": "Assistant platform",
+  "subtitle": "A RAG agent with tools, guardrails and evals",
+  "groups": [
+    {
+      "id": "edge",
+      "label": "Edge",
+      "tone": "security"
+    },
+    {
+      "id": "ai",
+      "label": "AI layer"
+    },
+    {
+      "id": "models",
+      "label": "Model providers"
+    },
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "ops",
+      "label": "Observability"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "type": "client",
+      "card": {
+        "title": "Web + mobile",
+        "subtitle": "streaming chat UI"
+      }
+    },
+    {
+      "id": "gateway",
+      "type": "gateway",
+      "group": "edge",
+      "card": {
+        "title": "API gateway",
+        "subtitle": "auth, rate limits, SSE"
+      }
+    },
+    {
+      "id": "agent",
+      "type": "service",
+      "group": "ai",
+      "card": {
+        "title": "Agent orchestrator",
+        "subtitle": "plan, call tools, answer",
+        "stats": [
+          {
+            "value": "1.8s",
+            "label": "p50"
+          },
+          {
+            "value": "4",
+            "label": "avg steps"
+          },
+          {
+            "value": "97%",
+            "label": "task pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guardrails",
+      "type": "security",
+      "group": "ai",
+      "card": {
+        "title": "Guardrails",
+        "subtitle": "PII, prompt injection"
+      }
+    },
+    {
+      "id": "router",
+      "type": "gateway",
+      "group": "ai",
+      "card": {
+        "title": "LLM router",
+        "subtitle": "fallback, cost caps"
+      }
+    },
+    {
+      "id": "tools",
+      "type": "service",
+      "group": "ai",
+      "card": {
+        "title": "Tool runtime",
+        "subtitle": "MCP servers, sandboxed"
+      }
+    },
+    {
+      "id": "retriever",
+      "type": "service",
+      "group": "ai",
+      "card": {
+        "title": "Retriever",
+        "subtitle": "hybrid search, rerank"
+      }
+    },
+    {
+      "id": "embedder",
+      "type": "service",
+      "group": "ai",
+      "card": {
+        "title": "Embedding worker",
+        "subtitle": "chunk + embed"
+      }
+    },
+    {
+      "id": "claude",
+      "type": "external",
+      "group": "models",
+      "card": {
+        "title": "Claude",
+        "subtitle": "primary model"
+      }
+    },
+    {
+      "id": "fallback",
+      "type": "external",
+      "group": "models",
+      "card": {
+        "title": "Fallback model",
+        "subtitle": "second provider"
+      }
+    },
+    {
+      "id": "vectors",
+      "type": "database",
+      "group": "data",
+      "card": {
+        "title": "Vector store",
+        "subtitle": "pgvector"
+      }
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "group": "data",
+      "card": {
+        "title": "Postgres",
+        "subtitle": "users, chats"
+      }
+    },
+    {
+      "id": "cache",
+      "type": "cache",
+      "group": "data",
+      "card": {
+        "title": "Semantic cache",
+        "subtitle": "Redis"
+      }
+    },
+    {
+      "id": "docs",
+      "type": "storage",
+      "group": "data",
+      "card": {
+        "title": "Document store",
+        "subtitle": "S3, source files"
+      }
+    },
+    {
+      "id": "traces",
+      "type": "service",
+      "group": "ops",
+      "card": {
+        "title": "Tracing + evals",
+        "subtitle": "every step scored"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "web-gw",
+      "from": "web",
+      "to": "gateway",
+      "label": "chat",
+      "tone": "main"
+    },
+    {
+      "id": "gw-agent",
+      "from": "gateway",
+      "to": "agent",
+      "label": "run",
+      "tone": "main"
+    },
+    {
+      "id": "agent-pg",
+      "from": "agent",
+      "to": "postgres",
+      "label": "history"
+    },
+    {
+      "id": "agent-guard",
+      "from": "agent",
+      "to": "guardrails",
+      "label": "check in/out",
+      "tone": "security"
+    },
+    {
+      "id": "agent-cache",
+      "from": "agent",
+      "to": "cache",
+      "label": "lookup"
+    },
+    {
+      "id": "agent-ret",
+      "from": "agent",
+      "to": "retriever",
+      "label": "context",
+      "tone": "main"
+    },
+    {
+      "id": "ret-vec",
+      "from": "retriever",
+      "to": "vectors",
+      "label": "kNN",
+      "tone": "main"
+    },
+    {
+      "id": "agent-tools",
+      "from": "agent",
+      "to": "tools",
+      "label": "tool calls"
+    },
+    {
+      "id": "agent-router",
+      "from": "agent",
+      "to": "router",
+      "label": "generate",
+      "tone": "main"
+    },
+    {
+      "id": "router-claude",
+      "from": "router",
+      "to": "claude",
+      "tone": "main"
+    },
+    {
+      "id": "router-fb",
+      "from": "router",
+      "to": "fallback",
+      "label": "on error",
+      "kind": "async",
+      "tone": "error"
+    },
+    {
+      "id": "emb-vec",
+      "from": "embedder",
+      "to": "vectors",
+      "label": "upsert"
+    },
+    {
+      "id": "agent-trace",
+      "from": "agent",
+      "to": "traces",
+      "label": "spans",
+      "kind": "async"
+    },
+    {
+      "id": "router-trace",
+      "from": "router",
+      "to": "traces",
+      "label": "tokens, cost",
+      "kind": "async"
+    },
+    {
+      "id": "emb-docs",
+      "from": "embedder",
+      "to": "docs",
+      "label": "reads new docs",
+      "kind": "async"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "label": "Answer streamed with cited sources"
+  },
+  "views": [
+    {
+      "id": "chat",
+      "label": "Chat request",
+      "caption": "One message, from the UI to the model and back",
+      "nodes": ["web", "gateway", "agent", "guardrails", "retriever", "vectors", "router", "claude"],
+      "outcome": {
+        "status": "success",
+        "label": "Answer streamed"
+      }
+    },
+    {
+      "id": "outage",
+      "label": "Provider outage",
+      "caption": "Claude is unavailable: the router falls back",
+      "nodes": ["web", "gateway", "agent", "router", "fallback"],
+      "outcome": {
+        "status": "warning",
+        "label": "Answered by the fallback model"
+      }
+    },
+    {
+      "id": "ingest",
+      "label": "Ingestion",
+      "caption": "How new documents become searchable",
+      "nodes": ["docs", "embedder", "vectors"],
+      "outcome": {
+        "status": "success",
+        "label": "Documents searchable"
+      }
+    }
+  ],
+  "density": "compact"
+}
